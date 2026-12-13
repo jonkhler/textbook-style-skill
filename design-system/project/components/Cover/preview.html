@@ -1,0 +1,26 @@
+<!-- @dsCard height=320 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Courier+Prime&display=swap">
+<div class="cv">
+<svg class="cv-art" viewBox="0 0 960 320" aria-hidden="true">
+<!-- blocks: ink 168x240, ink-soft 96x96, hair 96x120, tint 72x240 (sides are multiples of gutter, 24px)
+     arrangement: a flush grid of one tall ink slab, two stacked blocks and one tall band, in the box from x = 480 to the right edge
+     pattern: five hairline rules that cross the blocks at the line pitch of the body text; chosen because the system is a ruled textbook page with borders and no shadows
+     steps and radii: gutter 24px; radius-none for each corner -->
+<rect class="cv-ink cv-sq" x="552" y="40" width="168" height="240"/>
+<rect class="cv-soft cv-sq" x="744" y="40" width="96" height="96"/>
+<rect class="cv-hair cv-sq" x="744" y="160" width="96" height="120"/>
+<rect class="cv-tint cv-sq" x="864" y="40" width="72" height="240"/>
+<path class="cv-rule" d="M504 73H936M504 106H936M504 139H936M504 172H936M504 205H936"/>
+</svg>
+<div class="cv-text"><div class="cv-name">Textbook<br>style</div><div class="cv-tag">The big arc first, in one ink.</div></div>
+</div>
+<style>
+.cv{position:relative;width:960px;height:320px;background:var(--paper);overflow:hidden}
+.cv-art{position:absolute;inset:0;width:960px;height:320px}
+.cv-ink{fill:var(--ink)} .cv-soft{fill:var(--ink-soft)} .cv-hair{fill:var(--hair)} .cv-tint{fill:var(--tint)}
+.cv-sq{rx:var(--radius-none)}
+.cv-rule{stroke:var(--hair);stroke-width:1;fill:none}
+.cv-text{position:absolute;left:var(--gutter);bottom:var(--gutter);width:440px}
+.cv-name{font-family:var(--font-serif);font-size:88px;line-height:.95;color:var(--ink)}
+.cv-tag{margin-top:var(--gutter);font-family:var(--font-serif);font-size:14px;color:var(--ink-soft)}
+</style>

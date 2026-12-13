@@ -29,4 +29,13 @@ bad += [] if not r["warnings"] else [f"build warnings: {r['warnings']}"]
 print(("FAIL: " + "; ".join(bad)) if bad else f"PASS: test piece built: {r['formulas']} formulas, {r['symbol_links']} symbol links, {r['term_links']} term links")
 sys.exit(1 if bad else 0)
 PYEOF
+"${PY[@]}" - "$ROOT" <<'PYEOF'
+import json, sys, pathlib
+root = pathlib.Path(sys.argv[1])
+skill = json.loads((root / "skills/textbook-style/assets/tokens.json").read_text())
+system = {t["name"]: t["value"] for t in json.loads((root / "design-system/project/tokens.json").read_text())["color"]["tokens"]}
+bad = [k for k in ("paper", "ink", "ink-soft", "hair") if skill[k] != system[k]]
+print(("FAIL: look values differ between the skill and the design system: " + ", ".join(bad)) if bad else "PASS: the skill and the design system have the same look values")
+sys.exit(1 if bad else 0)
+PYEOF
 echo "Page: $OUT/index.html"

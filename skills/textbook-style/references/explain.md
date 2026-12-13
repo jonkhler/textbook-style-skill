@@ -40,7 +40,7 @@ A rule is a claim that an action serves the goal. Give its reason first. A reaso
 
 ## Wording
 
-- Obey the instructions of the user for wording. Without such instructions: short sentences, one idea in each sentence, plain words.
+- Use the rules of `wording.md`. The instructions of the user win where they say something different.
 - Define each symbol and each abbreviation at its first use.
 - Give one symbol one meaning. Rename a symbol that has two.
 - Start each part and each unit with the sentence that gives its message.

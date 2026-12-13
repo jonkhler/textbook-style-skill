@@ -41,7 +41,7 @@ A unit teaches one thing: a concept, a method, a claim, a result or a rule. Each
 
 Test: a reader who knows only the earlier units can follow each unit.
 
-Read `references/explain.md` before you write. It has the plan steps, the five moves for each kind of unit, the wording rules, and a right and a wrong case.
+Read `references/explain.md` before you write. It has the plan steps, the five moves for each kind of unit, and a right and a wrong case. Read `references/wording.md` for the wording rules: sentences, terms, numbers and size limits.
 
 ## 3. How the page looks
 

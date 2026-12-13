@@ -1,0 +1,26 @@
+/* Textbook style: component rules. The values come from tokens.css. */
+.tb-root{background:var(--paper);color:var(--ink);font-family:var(--font-serif);padding:var(--gutter);max-width:calc(var(--measure) + 2*var(--gutter));margin:0 auto}
+.tb-root p{margin:0}
+.tb-part-head{text-align:center}
+.tb-part-head h2{margin:0;text-transform:uppercase;text-wrap:balance}
+.tb-part-label{text-transform:uppercase;margin:24px 0 10px !important}
+.tb-headpiece{display:block;width:224px;height:auto;margin:0 auto}
+.tb-takeaway{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:start;padding:18px 22px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;border-radius:var(--radius-none)}
+.tb-hand{display:block;width:42px;height:auto;margin-top:4px}
+.tb-runin{text-transform:uppercase;font-size:.8em;letter-spacing:.1em}
+.tb-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tb-table th{font-weight:400;font-style:italic;text-align:left;border-bottom:1px solid var(--ink)}
+.tb-table th,.tb-table td{padding:.6em .8em;vertical-align:top}
+.tb-table th:first-child,.tb-table td:first-child{padding-left:.2em}
+.tb-table tbody tr+tr td{border-top:1px solid var(--hair)}
+.tb-eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:18px}
+.tb-eq-body{text-align:center;padding:8px 0}
+.tb-eq-no{font-size:18px;font-variant-numeric:tabular-nums}
+.tb-figure{margin:0}
+.tb-figure-art{display:block;width:100%;height:auto}
+.tb-figure figcaption{margin-top:12px;text-align:center}
+.tb-fig-no{font-style:normal;text-transform:uppercase;letter-spacing:.14em;font-size:.82em;margin-right:.4em}
+.tb-opening{display:flow-root}
+.tb-capital{float:left;width:90px;height:90px;margin:6px 14px 0 0}
+.tb-capital-art{display:block;width:100%;height:100%}
+.tb-lead{text-transform:uppercase;font-size:.82em;letter-spacing:.09em}
