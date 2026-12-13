@@ -1,0 +1,23 @@
+{
+  "description": "A short lesson on why gradient descent on a quadratic function needs a step size below two divided by the curvature. The reader goes through two parts with numbered formulas, one line figure and takeaway notes, and points at a symbol to see its meaning. It looks like a classic textbook page in one ink.",
+  "ornament": "ornament.py",
+  "terms": {
+    "GD": {"meaning": "Gradient descent", "define": "Gradient descent (GD)"}
+  },
+  "notation": {
+    "rows": [
+      {"show": "x_k", "meaning": "Point after $k$ steps", "units": "length"},
+      {"show": "\\eta", "meaning": "Step size", "units": "1 / curvature"},
+      {"show": "a", "meaning": "Curvature of the quadratic function", "units": "curvature"},
+      {"show": "\\rho", "meaning": "Factor of one step, $\\rho = 1 - \\eta a$", "units": "none"},
+      {"show": "L", "meaning": "Largest curvature of a general smooth function", "units": "curvature"}
+    ]
+  },
+  "symbols": [
+    {"key": "x", "base": "x", "sub": "*", "row": 0},
+    {"key": "eta", "base": "\\eta", "row": 1},
+    {"key": "a", "base": "a", "row": 2},
+    {"key": "rho", "base": "\\rho", "sub": "*", "row": 3},
+    {"key": "L", "base": "L", "row": 4}
+  ]
+}

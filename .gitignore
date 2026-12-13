@@ -1,0 +1,6 @@
+dist/
+tests/out/
+tests/example/figures/
+__pycache__/
+*.pyc
+.DS_Store

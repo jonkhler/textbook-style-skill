@@ -1,0 +1,142 @@
+/* Layout: one reading column on paper. Figures and tables break out to the wide measure.
+   One ink only. Ornaments are line drawings in the same ink. The values come from tokens.json. */
+/*TOKENS*/
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{font-size:125%;scroll-padding-top:3.4rem}
+@media (max-width:600px){html{font-size:106%}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.65;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--ink-soft);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[id]{scroll-margin-top:3.4rem}
+dfn{font-style:normal}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* KaTeX sits inside headings and labels: keep it free of their transforms. */
+.katex{font-size:1.04em;text-transform:none;letter-spacing:normal;font-variant:normal}
+code{font-family:var(--mono);font-size:.84em;background:rgba(29,27,24,.065);padding:.08em .32em;border-radius:2px;
+  text-transform:none;letter-spacing:0;font-style:normal;overflow-wrap:anywhere}
+
+/* Running head */
+.running{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  padding:0 1.2rem;height:2.4rem;background:var(--paper);border-bottom:1px solid var(--hair);
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.running a{text-decoration:none}
+.running .here{color:var(--ink-soft);text-align:right}
+.running .here b{font-weight:400;color:var(--ink)}
+#back{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--paper);background:var(--ink);border:0;padding:.22rem .7rem;line-height:1.5;cursor:pointer}
+#back[hidden]{display:none}
+
+main{padding:0 1.2rem 5rem;overflow-x:clip}
+main>section>*{max-width:var(--col);margin-inline:auto}
+main>section>.wide{max-width:var(--wide)}
+p{margin:1.05em 0}
+ol,ul{margin:1.05em 0;padding-left:1.5em}
+li{margin:.5em 0}
+li::marker{color:var(--ink-soft)}
+li>p{margin:.5em 0}
+strong{font-weight:700}
+
+/* Ornaments */
+.headpiece{display:block;width:min(18rem,86%);height:auto;margin:0 auto}
+.headpiece.small{width:min(11rem,60%)}
+
+/* Title page */
+.titlepage{padding-top:3.6rem;text-align:center}
+.title-block{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:2.2rem 0 2rem}
+h1{margin:0;font-weight:400;font-size:clamp(1.4rem,5.4vw,2.15rem);line-height:1.2;letter-spacing:.07em;text-transform:uppercase}
+h1 .l{display:block;text-wrap:balance}
+h1 .for{display:block;text-transform:none;font-style:italic;letter-spacing:0;font-size:.58em;margin:.55em 0}
+.subtitle{font-style:italic;font-size:1.15rem;margin:1.4rem 0 0}
+.titlepage .headpiece{margin:2rem auto}
+.abstract{text-align:left;font-size:.95rem}
+.abstract p{margin:0}
+.contents{text-align:left;margin-top:3.2rem}
+.contents h2{text-align:center;font-weight:400;font-size:.9rem;letter-spacing:.24em;text-transform:uppercase;margin:0 0 1.4rem}
+.contents ol{list-style:none;padding:0;margin:0}
+.contents>ol>li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:.8rem;margin:0;padding:.7rem 0;border-top:1px solid var(--hair)}
+.contents>ol>li:last-child{border-bottom:1px solid var(--hair)}
+.contents .num{text-align:right;font-variant-numeric:tabular-nums}
+.contents a{text-decoration:none}
+.contents a:hover{text-decoration:underline}
+.contents .secs{grid-column:2;font-size:.82rem;line-height:1.5;color:var(--ink-soft);margin-top:.3rem}
+.contents .secs li{display:grid;grid-template-columns:2.9rem minmax(0,1fr);margin:.22rem 0}
+.contents .secs .num{text-align:left}
+
+/* Chapters */
+/* Parts */
+.chapter{padding-top:5.5rem}
+.chapter-head{text-align:center;margin-bottom:2.6rem}
+.chapter-no{font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;margin:1.5rem 0 .6rem}
+.chapter h2{margin:0;font-weight:400;font-size:1.45rem;line-height:1.32;letter-spacing:.075em;text-transform:uppercase;text-wrap:balance}
+h3{margin:2.7em auto 1.1em;text-align:center;font-size:1.12rem;line-height:1.4;font-weight:700;text-wrap:balance}
+h3 .secno{margin-right:.25em;white-space:nowrap}
+.chapter-head+h3{margin-top:0}
+
+/* Opening paragraph: engraved capital, three lines tall */
+.opening{display:flow-root}
+.initial{float:left;width:4.5em;height:4.5em;margin:.33em .7em 0 0}
+.initial-art{display:block;width:100%;height:100%}
+.lead{text-transform:uppercase;font-size:.82em;letter-spacing:.09em}
+.runin{font-weight:400;text-transform:uppercase;font-size:.8em;letter-spacing:.1em}
+
+/* Displayed equations, numbered by chapter */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.9rem;margin:1.15em auto}
+.eq-body{overflow-x:auto;overflow-y:hidden;padding:.4em 0;text-align:center}
+.eq-body .katex-display{margin:0}
+.eq-no{font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+li>.eq{margin-left:-1.5em}
+.eq.eq-wide{width:max-content;max-width:min(var(--wide),100vw - 3.4rem);margin-left:50%;transform:translateX(-50%)}
+li>.eq.eq-wide{margin-left:calc(50% - .75em)}
+.nb{white-space:nowrap}
+@media (min-width:600px){.nw{white-space:nowrap}}
+
+/* Takeaway notes */
+.takeaway{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.9rem;align-items:start;
+  margin-block:2.4em;padding:.9rem 1.1rem;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;font-size:.95rem}
+.takeaway .hand{display:block;width:2.1rem;height:auto;margin-top:.2rem}
+.takeaway p{margin:0}
+
+/* Figures: line drawings that sit on the paper */
+.plate{margin-block:0 2.4rem}
+.plate img{display:block;width:100%;height:auto}
+.plate figcaption{margin-top:.6rem;text-align:center;font-style:italic;font-size:.9rem}
+.fig-no{font-style:normal;text-transform:uppercase;letter-spacing:.14em;font-size:.82em;margin-right:.4em}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin-block:1.8em}
+table{border-collapse:collapse;width:auto;min-width:min(var(--col),100%);margin-inline:auto;font-size:.8rem;line-height:1.45;font-variant-numeric:tabular-nums;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+th{font-weight:400;font-style:italic;text-align:left;vertical-align:bottom;border-bottom:1px solid var(--ink)}
+th,td{padding:.6em .8em;vertical-align:top}
+th:first-child,td:first-child{padding-left:.2em}
+th:last-child,td:last-child{padding-right:.2em}
+tbody tr+tr td{border-top:1px solid var(--hair)}
+@media (max-width:600px){table{min-width:30rem}}
+.page-note{text-align:center;font-style:italic;font-size:.85rem;color:var(--ink-soft)}
+
+/* Line key of the figures */
+svg.key{display:inline-block;width:2.3em;height:.73em;vertical-align:.02em;margin-right:.35em}
+
+/* Collapsed detail */
+details{margin-block:1.05em}
+summary{cursor:pointer;font-style:italic}
+details[open]>summary{margin-bottom:.4em}
+
+/* Links from a symbol or a term to its definition */
+.katex [data-sym]{cursor:help;border-radius:2px}
+.katex [data-sym]:hover{background:var(--tint);box-shadow:0 0 0 2px var(--tint)}
+a.term{text-decoration:underline dotted;text-decoration-color:#a39b8a;text-decoration-thickness:1px;cursor:help}
+#pop{position:fixed;z-index:20;left:0;top:0;width:max-content;max-width:min(22rem,calc(100vw - 16px));padding:.6rem .8rem;pointer-events:none;
+  background:var(--paper);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px;
+  box-shadow:0 8px 22px rgba(29,27,24,.2);font-size:.8rem;line-height:1.42;text-align:left}
+#pop[hidden]{display:none}
+.pop-sym{font-weight:700;margin-bottom:.15rem}
+.pop-meta{margin-top:.35rem;font-size:.72rem;color:var(--ink-soft)}
+.pop-hint{font-size:.72rem;font-style:italic;color:var(--ink-soft)}
+.lit{background:var(--tint);box-shadow:0 0 0 .3rem var(--tint)}
+tr.lit{box-shadow:none}
+
+.colophon{padding-top:5rem;text-align:center;font-size:.85rem;color:var(--ink-soft)}
+.colophon .headpiece{margin-bottom:1.6rem;color:var(--ink)}
